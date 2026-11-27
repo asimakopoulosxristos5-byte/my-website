@@ -62,6 +62,7 @@
         <div class="subtitle">
             Σύστημα εντοπισμού πυροσβεστικών κρουνών
         </div>
+
         <!-- ΦΙΛΤΡΟ ΚΑΤΗΓΟΡΙΩΝ -->
         <div style="margin-top: 10px;">
             <select id="categoryFilter" style="padding: 6px 10px; border-radius: 6px; font-weight: bold; background: white; border: 1px solid #ccc;">
@@ -69,8 +70,15 @@
                 <option value="hydrant">🚒 Πυροσβεστικοί Κρουνοί</option>
                 <option value="tank">🛢️ Δεξαμενές</option>
                 <option value="medical">🏥 Νοσοκομεία & Ερυθρός Σταυρός</option>
-                
-                
+            </select>
+        </div>
+
+        <!-- ΕΠΙΛΟΓΗ ΣΤΥΛ ΧΑΡΤΗ -->
+        <div class="map-layer-selector" style="margin-top: 8px;">
+            <select id="layerSelect" style="padding: 6px 10px; border-radius: 6px; font-weight: bold; background: white; border: 1px solid #ccc;">
+                <option value="streets">🗺️ OpenStreetMap (Κανονικός)</option>
+                <option value="satellite">🛰️ Δορυφορικός (Esri Satellite)</option>
+                <option value="terrain">⛰️ Έντυπος / Terrain (OpenTopoMap)</option>
             </select>
         </div>
 

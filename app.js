@@ -76,16 +76,62 @@ if (
 
 
 // ==========================================
-// OPENSTREETMAP
+// 🗺️ ΕΠΙΠΕΔΑ ΧΑΡΤΗ (TILE LAYERS)
 // ==========================================
 
-L.tileLayer(
+// 1. Κανονικός (OpenStreetMap)
+const streetsLayer = L.tileLayer(
     'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
     {
-        attribution:
-            '&copy; OpenStreetMap contributors'
+        attribution: '&copy; OpenStreetMap contributors'
     }
-).addTo(map);
+);
+
+// 2. Δορυφορικός (Esri Satellite)
+const satelliteLayer = L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    {
+        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
+    }
+);
+
+// 3. Έντυπος / Terrain (OpenTopoMap)
+const terrainLayer = L.tileLayer(
+    'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
+    {
+        attribution: 'Map data: &copy; OpenStreetMap contributors, SRTM | Map style: &copy; OpenTopoMap (CC-BY-SA)'
+    }
+);
+
+// Προσθήκη του προεπιλεγμένου χάρτη
+streetsLayer.addTo(map);
+
+
+// ==========================================
+// 🎛️ ΕΝΑΛΛΑΓΗ ΣΤΥΛ ΧΑΡΤΗ
+// ==========================================
+
+const layerSelect = document.getElementById('layerSelect');
+
+if (layerSelect) {
+    layerSelect.addEventListener('change', function(e) {
+        const selectedValue = e.target.value;
+
+        // Αφαίρεση των προηγούμενων layers
+        if (map.hasLayer(streetsLayer)) map.removeLayer(streetsLayer);
+        if (map.hasLayer(satelliteLayer)) map.removeLayer(satelliteLayer);
+        if (map.hasLayer(terrainLayer)) map.removeLayer(terrainLayer);
+
+        // Προσθήκη του νέου layer
+        if (selectedValue === 'streets') {
+            streetsLayer.addTo(map);
+        } else if (selectedValue === 'satellite') {
+            satelliteLayer.addTo(map);
+        } else if (selectedValue === 'terrain') {
+            terrainLayer.addTo(map);
+        }
+    });
+}
 
 
 // ==========================================
